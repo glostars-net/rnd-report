@@ -109,7 +109,7 @@ Members pay annual dues of $40 (standard), $15 (reduced) or $75 (supporter), and
 
 ### Where things stand
 
-A shared spreadsheet is the only record of who has what, and two people editing it at once is how loans go missing. Sign-outs go in a paper binder, which a volunteer searches while the Saturday line waits. Reservations arrive by email, and the coordinator sets tools aside by hand.
+A shared spreadsheet is the only record of who has what. Sign-outs go in a paper binder, which a volunteer searches while the Saturday line waits; reservations arrive by email.
 
 #### In their words
 
@@ -128,15 +128,15 @@ The board chair, in the brief of October 28, 2026
 
 #### One record, entered once
 
-The spreadsheet is moved in once, checked against a count of the shelves, and retired. After that every tool and loan has one record.
+The spreadsheet is checked against the shelves, moved in once and retired.
 
 #### Nobody explains their rate
 
-A member who chooses the reduced rate is never asked why, on screen or at the desk (Decision 2).
+The reduced rate needs no reason, on screen or at the desk (Decision 2).
 
 #### Readable for everyone
 
-Large type, plain words and the WCAG 2.2 AA standard, measured before launch (Section 4).
+Large type, plain words, and WCAG 2.2 AA measured before launch (Section 4).
 
 ---
 
