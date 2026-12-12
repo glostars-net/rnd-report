@@ -1,0 +1,16 @@
+{
+  "title": "Website proposal",
+  "subtitle": "A member website, online catalog and volunteer desk for Northfield Tool Library, for the board's January meeting.",
+  "kicker": "Website proposal and build plan",
+  "client": { "name": "Northfield Tool Library", "accent": "#1f5a43" },
+  "prepared_for": "The board of Northfield Tool Library",
+  "date": "December 11, 2026",
+  "version": "1.0",
+  "locale": "en-US",
+  "lang": "en-US",
+  "page": "Letter",
+  "footer": "Website proposal for Northfield Tool Library",
+  "output": "Northfield-Website-Proposal.pdf",
+  "keywords": ["proposal", "tool library", "website", "sample"],
+  "sample": true
+}

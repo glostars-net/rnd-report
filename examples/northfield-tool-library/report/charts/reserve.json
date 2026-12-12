@@ -1,0 +1,20 @@
+{
+  "kind": "fc",
+  "title": "Reserving a tool for Saturday",
+  "actors": {
+    "member": { "label": "Member", "kind": "person" },
+    "site": { "label": "The website", "kind": "site" },
+    "db": { "label": "Database", "kind": "data" },
+    "msg": { "label": "Email and texts", "kind": "service" }
+  },
+  "steps": [
+    { "actor": "member", "title": "Finds the tool", "text": "Searches, or filters the catalog to “Free this Saturday”, and sees how many are on the shelf." },
+    { "actor": "site", "title": "Shows the open days and windows", "text": "Only days the library opens, each window with the places left." },
+    { "actor": "member", "title": "Chooses a day and a window", "text": "Signs in, or joins first in the same visit (Section 3)." },
+    { "actor": "db", "title": "Holds the tool and the place together", "text": "Saved as one step, so two people can never both get the last one.", "if": { "label": "If someone took it a moment earlier:", "text": "the member is told at once and offered the next free window." } },
+    { "actor": "msg", "title": "Sends the confirmation", "text": "With the pick-up code and the return date; a text the evening before, if chosen." },
+    { "actor": "site", "title": "Puts it on the desk's list", "text": "The tool appears in that window's pick-ups, marked to set aside." },
+    { "actor": "member", "title": "Picks it up", "text": "Gives a name or the code; the volunteer scans the tag, checks the parts, and the due date is set." }
+  ],
+  "note": "Step 4 matters most: the hold and the window place are saved together, so the catalog never offers a tool that is already promised."
+}
