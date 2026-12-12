@@ -1,0 +1,42 @@
+{
+  "kind": "gantt",
+  "units": 14,
+  "unit_label": "Day",
+  "rows": [
+    {
+      "name": "TK: foundations",
+      "start": 1,
+      "length": 2,
+      "label": "Setup",
+      "owner": "us"
+    },
+    {
+      "name": "TK: main build",
+      "start": 3,
+      "length": 7,
+      "label": "TK: what is built",
+      "owner": "us"
+    },
+    {
+      "name": "TK: testing and handover",
+      "start": 11,
+      "length": 4,
+      "label": "Full test pass, guides",
+      "owner": "us"
+    },
+    {
+      "name": "Client: content",
+      "start": 1,
+      "length": 7,
+      "label": "Copy, photos, approvals",
+      "owner": "client"
+    },
+    {
+      "name": "Client: reviews",
+      "start": 1,
+      "length": 14,
+      "label": "Reviews that may run past the build",
+      "owner": "client"
+    }
+  ]
+}

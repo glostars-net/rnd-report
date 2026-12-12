@@ -184,6 +184,15 @@ def font_names(reader: PdfReader) -> dict[str, bool]:
         base = str(font.get("/BaseFont", "unknown")).lstrip("/")
         base = re.sub(r"^[A-Z]{6}\+", "", base)
         embedded = False
+        if font.get("/Subtype") == "/Type3":
+            # Chrome draws variable fonts as Type 3 glyph outlines: embedded, named by family.
+            desc = font.get("/FontDescriptor")
+            if desc is not None:
+                desc = desc.get_object()
+                base = str(desc.get("/FontFamily") or desc.get("/FontName", "unknown")).lstrip("/")
+                base = re.sub(r"^[A-Z]{6}\+", "", base)
+            fonts[base] = True
+            return
         if font.get("/Subtype") == "/Type0":
             for d in font.get("/DescendantFonts", []):
                 d = d.get_object()

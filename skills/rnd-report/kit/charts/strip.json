@@ -1,0 +1,22 @@
+{
+  "kind": "strip",
+  "steps": [
+    {
+      "title": "TK: step one",
+      "text": "What happens."
+    },
+    {
+      "title": "TK: step two",
+      "text": "What happens."
+    },
+    {
+      "title": "TK: step three",
+      "text": "What happens.",
+      "them": true
+    },
+    {
+      "title": "TK: step four",
+      "text": "What happens."
+    }
+  ]
+}
