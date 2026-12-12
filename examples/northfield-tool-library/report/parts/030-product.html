@@ -1,0 +1,132 @@
+<section class="chapter" id="product">
+  <header>
+    <p class="num">Section 3</p>
+    <h2>The site, part by part</h2>
+    <p class="lede">Four parts share one design, one sign-in and one record of every tool, member and loan.</p>
+  </header>
+
+  <p>A neighbor finds the library, searches for the tool they need, sees whether it is on the shelf, and joins in the same visit. A member reserves a tool for a pick-up window and gets a code. At the garage, a volunteer scans the tool's tag and the member's card, and the loan is recorded. Browsing the catalog needs no account; reserving needs a membership; the desk and the settings need a staff sign-in with a role (Section 7).</p>
+
+  <div class="cols-2">
+    <div class="panel">
+      <h4>Public site and catalog</h4>
+      <p>For anyone. Everything a neighbor needs before they join.</p>
+      <ul>
+        <li>Home, with this week's pick-up windows</li>
+        <li>Catalog with search, filters and live availability</li>
+        <li>A page per tool: what comes with it, its calendar</li>
+        <li>How borrowing works, the agreement, opening hours</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Member account</h4>
+      <p>For members, signed in by email link or password.</p>
+      <ul>
+        <li>Join and pay annual dues; renew each year</li>
+        <li>Reserve tools with a pick-up window</li>
+        <li>Loans, due dates, one-tap renewals</li>
+        <li>Reminder choices: email, text or both</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Volunteer desk</h4>
+      <p>For desk and repair volunteers, on two shared tablets at the garage.</p>
+      <ul>
+        <li>Check-out and check-in by scanning</li>
+        <li>This window's pick-ups, due today, late</li>
+        <li>Send to repair, and the repair queue</li>
+        <li>Keeps working when the wifi drops</li>
+      </ul>
+    </div>
+    <div class="panel wash">
+      <h4>Settings and reports, for staff</h4>
+      <p>For the coordinator and treasurer, with no developer needed.</p>
+      <ul>
+        <li>Add, edit and retire tools; print tags</li>
+        <li>Opening days, windows and loan length</li>
+        <li>Members, rates, dues received</li>
+        <li>Monthly report: loans, members, repairs</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:3mm">Not in this version, at the board's request: donations beyond dues, workshop and class bookings, delivery, a separate phone app (the site works on phones), and a link to the town library's cards. Each could be added later; we would price it then.</p>
+
+  <h3 class="break" style="margin-top:0">Finding a tool</h3>
+  <p>The home page answers the two questions members ask most: what can I borrow, and when can I pick it up. Search sits first, with the jobs people search for most as one-tap suggestions. The board beside it shows this Saturday's pick-up windows and how many places are left in each, so a member knows before they choose a tool whether 9 am is still possible.</p>
+  <div class="shots desk-phone">
+    <figure>
+      <img src="../figures/home-desktop.jpg" alt="The home page on a desktop: a green header, the headline Borrow the tool, skip the store, a search box, and a white board listing Saturday's pick-up windows with places left.">
+      <figcaption>Home on a desktop. The board lists Saturday's windows and the places left. Sample content.</figcaption>
+    </figure>
+    <figure class="phone">
+      <img src="../figures/home-phone.jpg" alt="The same home page on a phone, with the search box above the Saturday board.">
+      <figcaption>The same page on a phone: search first, then the windows.</figcaption>
+    </figure>
+  </div>
+  <ul>
+    <li><strong>Every tool wears its tag.</strong> The code on the site (DR-014) is the code on the tool's printed tag (Decision 4), so members and volunteers talk about the same thing.</li>
+    <li><strong>"On the shelf now" is live.</strong> It changes the moment a volunteer checks a tool out or in, and the desk updates it even after working offline (Section 6).</li>
+    <li><strong>Large, plain and quick.</strong> Body text is 18 pixels, buttons are at least 44 pixels tall, and the page works with a keyboard alone and with a screen reader.</li>
+  </ul>
+
+  <h3 class="break" style="margin-top:0">The catalog</h3>
+  <p>The catalog lists all 1,100 tools. Filters follow how members think: the job ("yard and garden"), the day they need it ("free this Saturday"), the power source, and whether a short demonstration comes with it at pick-up. Each card shows the tag, the picture, and how many of that tool are free.</p>
+  <figure>
+    <img src="../figures/catalogue-desktop.jpg" alt="The catalog on a desktop: filters on the left for when, kind of job and power; a grid of tool cards, each with a yellow tag code, a drawing of the tool, its name and how many are free.">
+    <figcaption>The catalog filtered to tools free this Saturday. Tool pictures are drawings standing in for the library's photographs; counts are invented.</figcaption>
+  </figure>
+
+  <h3>Membership and dues</h3>
+  <p>Joining takes one form and one payment. The neighbor gives their name, email and address, chooses a rate, reads and signs the borrowing agreement, and pays on the payments provider's own page. The membership starts the moment the provider confirms the payment, and the receipt arrives by email.</p>
+  <div class="cols-2">
+    <table class="compact">
+      <thead><tr><th>Rate</th><th class="r">A year</th><th>Who chooses it</th></tr></thead>
+      <tbody>
+        <tr><td class="rowhead">Reduced</td><td class="r">$15.00</td><td>Anyone for whom $40 is a stretch</td></tr>
+        <tr><td class="rowhead">Standard</td><td class="r">$40.00</td><td>Most members</td></tr>
+        <tr><td class="rowhead">Supporter</td><td class="r">$75.00</td><td>Members who can help others join</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <p style="margin-top:0"><strong>Every rate borrows the same.</strong> The rate is visible only to the coordinator and the treasurer, never at the desk (Section 7).</p>
+      <p><strong>Renewal is one email.</strong> Thirty days before the year ends, the member gets a link that renews at the same rate, or lets them change it.</p>
+    </div>
+  </div>
+
+  <h3 class="break" style="margin-top:0">Reserving on a phone</h3>
+  <div class="cols-21">
+    <div class="shots two">
+      <figure class="phone">
+        <img src="../figures/tool-phone.jpg" alt="A tool page on a phone: the drill with tag DR-014, two of three on the shelf, a two-week calendar showing open days in green and Saturday the 16th selected, and pick-up windows below.">
+        <figcaption>The tool page: the calendar shows only open days, and how full each one is.</figcaption>
+      </figure>
+      <figure class="phone">
+        <img src="../figures/confirmed-phone.jpg" alt="The confirmation on a phone: You're set for Saturday, the pick-up window, where to go, when to bring it back, and a pick-up code.">
+        <figcaption>The confirmation, with the pick-up code and the return date.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <p style="margin-top:0">We expect most reservations to be made on a phone, so the phone layout came first. The tool page puts the calendar first: green days have the tool free, yellow means the last one, and closed days are gray. Below it are that day's pick-up windows and the places left.</p>
+      <p>One tap reserves the tool and the window together. If someone takes the last place a moment earlier, the member is told at once and offered the next free window. The one exception is a desk tablet working offline, where both records are kept and the coordinator is told (Section 6).</p>
+      <ul>
+        <li><strong>Up to three tools at once,</strong> in one window (a starting value; Decision 7).</li>
+        <li><strong>Held for 30 minutes</strong> after the window ends, then released to walk-ins (also a starting value).</li>
+        <li><strong>A reminder the evening before,</strong> by text for members who choose it.</li>
+        <li><strong>Change or cancel</strong> from the confirmation, up to the start of the window.</li>
+      </ul>
+      <p class="small">Window lengths and places are the board's choice (Decision 7). The comps show 30-minute windows; nothing in the build depends on that number.</p>
+    </div>
+  </div>
+
+  <h3 class="break" style="margin-top:0">The volunteer desk</h3>
+  <p>The desk is the part volunteers use for a three- or four-hour shift with a line in front of them, so it does one thing at a time. Scan the member's card or type a name; scan each tool's tag; check that the parts are there; press check out. The right side shows who is due in this window, what is late, and what was sent to repair today.</p>
+  <figure>
+    <img src="../figures/desk-desktop.jpg" alt="The volunteer desk on a tablet-sized screen: a yellow bar saying Working offline, a check-out for one member with two tools, and lists of pick-ups, late items and tools sent to repair.">
+    <figcaption>The desk working offline: the yellow bar says how many check-outs are waiting to be sent. Member names are invented.</figcaption>
+  </figure>
+  <div class="cols-3">
+    <div><h4 style="margin-top:0">When the wifi drops</h4><p>The yellow bar appears and nothing else changes. Check-outs and returns are saved on the tablet and sent, in order, when the connection returns.</p></div>
+    <div><h4 style="margin-top:0">Late items</h4><p>The late list shows days late and the reminders already sent, so a volunteer can mention it kindly when the member is at the desk.</p></div>
+    <div><h4 style="margin-top:0">Repairs</h4><p>"Needs repair" at check-in takes the tool off the shelf, records what the volunteer saw, and moves any reservation it affects.</p></div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+<section class="chapter" id="security">
+  <header>
+    <p class="num">Section 7</p>
+    <h2>Security and privacy</h2>
+    <p class="lede">The site keeps members' contact details and loan history, shows each volunteer only what their job needs, and never sees a card number.</p>
+  </header>
+
+  <div class="cols-2">
+    <div>
+      <h4 style="margin-top:0">What the site holds</h4>
+      <ul>
+        <li><strong>Contact details:</strong> name, email, home address (for the agreement), and a phone number only for texts.</li>
+        <li><strong>The rate each member chose,</strong> seen by the coordinator and treasurer only.</li>
+        <li><strong>Loans and reservations,</strong> and repair notes about tools, never about people.</li>
+        <li><strong>No ID documents and no card numbers.</strong> Payments happen on the provider's page; the site keeps only "paid" and the amount.</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-top:0">How it is protected</h4>
+      <ul>
+        <li><strong>Rules in the database</strong> check every request against the person's role, so a mistake in a screen cannot show more.</li>
+        <li><strong>Two-step sign-in</strong> (password plus phone code) for coordinator and treasurer.</li>
+        <li><strong>Tablets</strong> have passcodes and a PIN per volunteer, and hold only today's list, cleared at closing.</li>
+        <li><strong>Nightly backups:</strong> 7 days in the database, 30 in a separate account; a restore is tested before launch.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="compact">
+    <thead><tr><th style="width:19%">Role</th><th style="width:37%">Sees</th><th>Can change</th></tr></thead>
+    <tbody>
+      <tr><td class="rowhead">Desk volunteer</td><td>Member name and status; today's loans</td><td>Check-outs, returns, "needs repair"</td></tr>
+      <tr><td class="rowhead">Repair volunteer</td><td>The repair queue and each tool's history</td><td>Repair notes, back on the shelf, retire a tool</td></tr>
+      <tr><td class="rowhead">Coordinator</td><td>Everything except payment records</td><td>Tools, members, settings, volunteers' access</td></tr>
+      <tr><td class="rowhead">Treasurer</td><td>Members, rates, dues received, reports</td><td>Refunds; owns the service accounts</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Members see only their own account; every staff change is logged. Proposed, for counsel and the insurer to confirm (Decision 5): loan history kept 18 months, then only as counts; a member who leaves deleted within 30 days, except payment records.</p>
+
+  <h4>The dues payment, step by step</h4>
+  <!-- chart: charts/payment.json -->
+
+  <div class="panel wash avoid" style="padding:3.5mm 5mm">
+      <h4>What we are not claiming</h4>
+      <p>No system can be guaranteed unbreakable; these measures make a breach unlikely and limit what one could expose. The library's counsel and insurer must review the privacy notice and agreement before launch (Decision 5). This is not legal advice.</p>
+  </div>
+</section>

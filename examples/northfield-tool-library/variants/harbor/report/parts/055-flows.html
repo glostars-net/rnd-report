@@ -1,0 +1,33 @@
+<section class="chapter flows" id="flows">
+  <header>
+    <p class="num">Section 6</p>
+    <h2>How the parts connect</h2>
+    <p class="lede">One website in the middle, the people who use it on the left, and the services it relies on to the right, each in the library's own name.</p>
+  </header>
+
+  <p>Everyone reaches the same website; what they can see depends on who they are. Only the website talks to the database, and only through rules that check each person's role. Card details go straight to the payments provider and never pass through the site. The pages after this one trace the two journeys that matter most, step by step.</p>
+
+  <!-- chart: charts/sysmap.json -->
+
+  <div class="legend">
+    <span><i class="k-person"></i>People</span>
+    <span><i class="k-site"></i>Built by us for {{client.name}}</span>
+    <span><i class="k-data"></i>The library's own database</span>
+    <span><i class="k-service"></i>Services the library subscribes to in its own name</span>
+  </div>
+  <p class="small">The keys that let the website reach each service are stored on the hosting platform, never in the code or on the tablets. The tablets hold only today's desk list, and clear it at closing (Section 7).</p>
+</section>
+
+<section class="flows">
+  <h3 style="margin-top:0">Journey one: a reservation</h3>
+  <p>This is the journey that replaces the coordinator's email inbox. Notice step 4: the tool and the place in the window are saved in one step, which is why two members online cannot both be given the last place, without anyone checking by hand.</p>
+  <!-- chart: charts/reserve.json -->
+</section>
+
+<section class="flows">
+  <h3 style="margin-top:0">Journey two: a return</h3>
+  <p>This journey replaces the binder's sign-in column and the repair list on the garage wall. The exceptions, shown in green labels, are where the board's policy choices take effect.</p>
+  <!-- chart: charts/return.json -->
+  <h4>When the wifi drops at the desk</h4>
+  <!-- chart: charts/offline.json -->
+</section>

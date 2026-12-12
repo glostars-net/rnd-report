@@ -1,0 +1,27 @@
+{
+  "kind": "sysmap",
+  "people": [
+    { "title": "Members and neighbors", "text": "Browse, join, reserve, renew, on any phone or computer" },
+    { "title": "Desk volunteers", "text": "Two shared tablets at the garage, each with its own passcode" },
+    { "title": "Repair volunteers", "text": "The repair queue only" },
+    { "title": "Coordinator and treasurer", "text": "Settings and reports, with two-step sign-in" }
+  ],
+  "hub": {
+    "title": "The library's website",
+    "sub": "One application on the hosting platform, in the library's account",
+    "parts": [
+      { "title": "Public site and catalog", "text": "Pages ready in advance; availability always current." },
+      { "title": "Member account", "text": "Join, dues, reservations, renewals." },
+      { "title": "Volunteer desk", "text": "Keeps today's work on the tablet when the wifi drops." },
+      { "title": "Settings and reports", "text": "Each person sees only what their role allows." }
+    ]
+  },
+  "links": [
+    { "dir": "both", "text": "Tools, members, loans and reservations. Rules in the database decide who may read or change each record.", "service": { "name": "Managed database", "sub": "Records, sign-in, daily backups", "kind": "data" } },
+    { "dir": "both", "text": "Dues go to the provider's page; it reports back paid or failed. No card number reaches the site.", "service": { "name": "Payments provider", "sub": "Annual dues", "kind": "service" } },
+    { "dir": "out", "text": "Confirmations, receipts, renewal links and reminders.", "service": { "name": "Email delivery", "sub": "Sends in the library's name", "kind": "service" } },
+    { "dir": "out", "text": "Reminders, only to members who ask for them.", "service": { "name": "Text messages", "sub": "Optional (Decision 3)", "kind": "service" } },
+    { "dir": "out", "text": "Error reports with member details removed.", "service": { "name": "Error monitoring", "sub": "Reports errors to whoever maintains the site", "kind": "service" } },
+    { "dir": "out", "text": "A nightly copy of the database, kept 30 days (the database itself keeps 7).", "service": { "name": "Off-site backup", "sub": "Second copy, separate account", "kind": "service" } }
+  ]
+}

@@ -1,0 +1,60 @@
+/* Harbor & Pine: a fictional studio's brand pack for rnd-report, shown in the README as an
+   example of overriding the default. Deep navy cover, brass secondary, plain white paper.
+   Fonts: Brygada 1918 and Hanken Grotesk (SIL Open Font License, see fonts/).
+   Contrast, measured: --ink-3 on --canvas 5.82:1; --dark-muted on --dark 7.65:1;
+   white on --accent-2 5.29:1; --accent-ink on --accent-tint 6.59:1. */
+
+@font-face {
+  font-family: "Brygada 1918";
+  src: url("fonts/brygada-1918-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Brygada 1918";
+  src: url("fonts/brygada-1918-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+:root {
+  --canvas: #ffffff;
+  --panel: #ffffff;
+  --wash: #f1f4f8;
+  --ink: #0f1b2d;
+  --ink-2: #33425a;
+  --ink-3: #5a6678;
+  --rule: #d9dfe8;
+
+  --dark: #13233f;
+  --dark-ink: #f2f4f8;
+  --dark-muted: #a9b6cc;
+  --dark-rule: #2c3d5c;
+
+  --accent: #8a6526;
+  --accent-tint: #f6efe1;
+  --accent-ink: #6d4f1c;
+  --accent-2: #8a6526;
+
+  --ok: #1d6b45;
+  --ok-tint: #e5f3ec;
+  --warn: #8a5a00;
+  --warn-tint: #fbf1dc;
+  --info: #24507f;
+  --info-tint: #e7eef7;
+
+  --serif: "Brygada 1918", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+}

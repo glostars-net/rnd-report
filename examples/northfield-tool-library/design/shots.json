@@ -1,0 +1,14 @@
+{
+  "_how": "Serve the comps, then shoot: python3 -m http.server 8765 -d comps & node <skill>/kit/shoot.mjs shots.json",
+  "base": "http://localhost:8765/",
+  "out": "shots",
+  "defaults": { "format": "jpg", "quality": 92 },
+  "shots": [
+    { "name": "home-desktop", "path": "home.html", "viewport": "desktop" },
+    { "name": "home-phone", "path": "home.html", "viewport": "phone" },
+    { "name": "catalogue-desktop", "path": "catalogue.html", "viewport": "desktop" },
+    { "name": "tool-phone", "path": "tool.html", "viewport": "phone" },
+    { "name": "confirmed-phone", "path": "confirmed.html", "viewport": "phone" },
+    { "name": "desk-desktop", "path": "desk.html", "viewport": "desktop" }
+  ]
+}

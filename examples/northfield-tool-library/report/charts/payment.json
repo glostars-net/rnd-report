@@ -1,0 +1,9 @@
+{
+  "kind": "strip",
+  "steps": [
+    { "title": "Joins on the site", "text": "Name, email, address, the rate they choose, and the signed agreement." },
+    { "title": "Pays on the provider's page", "text": "Card details are typed into the payments provider's own page.", "them": true },
+    { "title": "Provider confirms", "text": "It tells the site \"paid\" and the amount, never the card number.", "them": true },
+    { "title": "Membership starts", "text": "The site records the payment and emails the receipt." }
+  ]
+}

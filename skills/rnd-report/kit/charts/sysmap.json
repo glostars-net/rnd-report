@@ -1,0 +1,64 @@
+{
+  "kind": "sysmap",
+  "people": [
+    {
+      "title": "TK: first group of people",
+      "text": "What they do here"
+    },
+    {
+      "title": "TK: second group",
+      "text": "What they do here"
+    },
+    {
+      "title": "TK: staff",
+      "text": "By invitation, with two-step sign-in"
+    }
+  ],
+  "hub": {
+    "title": "The product",
+    "sub": "TK: one application, hosted on TK",
+    "parts": [
+      {
+        "title": "TK: public pages",
+        "text": "Prepared ahead and served from the nearest location."
+      },
+      {
+        "title": "TK: the main feature",
+        "text": "Built fresh for each visitor."
+      },
+      {
+        "title": "TK: staff area",
+        "text": "Each person sees only the screens their role allows."
+      }
+    ]
+  },
+  "links": [
+    {
+      "dir": "both",
+      "text": "TK: what passes between the product and the database, and what protects it.",
+      "service": {
+        "name": "TK: database",
+        "sub": "Records, sign-in, files",
+        "kind": "data"
+      }
+    },
+    {
+      "dir": "both",
+      "text": "TK: what goes out and what comes back.",
+      "service": {
+        "name": "TK: payments",
+        "sub": "Payment page",
+        "kind": "service"
+      }
+    },
+    {
+      "dir": "out",
+      "text": "TK: what is shown, and what stays with the provider.",
+      "service": {
+        "name": "TK: email",
+        "sub": "Delivery",
+        "kind": "service"
+      }
+    }
+  ]
+}

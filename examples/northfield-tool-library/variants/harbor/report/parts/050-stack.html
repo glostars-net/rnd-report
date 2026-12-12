@@ -1,0 +1,51 @@
+<section class="chapter" id="stack">
+  <header>
+    <p class="num">Section 5</p>
+    <h2>How it is built, in plain terms</h2>
+    <p class="lede">One web application written for the library, resting on services the library subscribes to in its own name.</p>
+  </header>
+
+  <p>We write the parts that are particular to the library: the catalog, reservations, the desk and the reports. Everything else is bought from specialists who do it at scale: hosting, the database, card payments, email and text messages. Every account is opened in the library's name, with the treasurer as owner (Decision 6), so the library owns its data and its site whoever builds or maintains it.</p>
+
+  <div class="stack">
+    <div class="row">
+      <div class="label">What people see</div>
+      <div class="cells">
+        <div class="cell ours"><b>Public site and catalog</b><span>Live availability</span></div>
+        <div class="cell ours"><b>Member account</b><span>Join, dues, reservations</span></div>
+        <div class="cell ours"><b>Volunteer desk</b><span>Runs on the tablets, works offline</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label">What we build it with</div>
+      <div class="cells">
+        <div class="cell"><b>React and Next.js</b><span>Widely used open-source tools for building websites</span></div>
+        <div class="cell"><b>TypeScript</b><span>A careful way of writing the code that catches mistakes early</span></div>
+        <div class="cell"><b>Automated tests</b><span>Run on every change, before anything goes live</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label">What it rests on</div>
+      <div class="cells">
+        <div class="cell"><b>Hosting platform</b><span>Serves the site; the library's account</span></div>
+        <div class="cell"><b>Managed database</b><span>PostgreSQL: tools, members, loans; daily backups</span></div>
+        <div class="cell"><b>Payments provider</b><span>Takes dues on its own page; the library's account</span></div>
+        <div class="cell"><b>Email and texts</b><span>Receipts, confirmations, reminders</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols-2">
+    <div class="panel">
+      <h4>Why build rather than subscribe</h4>
+      <p>Lending software for tool libraries exists, and its strongest case is real: it works on day one and someone else maintains it. Of the three hosted options we compared (appendix), none met all three of the board's hard needs: pick-up windows with limited places, a reduced rate chosen without proof, and a desk that keeps working offline. Each would also charge a monthly fee for as long as the library uses it.</p>
+      <p style="margin:0"><strong>The trade-off:</strong> a custom site needs a developer for changes. If the board values a vendor's support line over those three needs, a subscription is a sound choice.</p>
+    </div>
+    <div>
+      <h4 style="margin-top:0">What the library can do alone</h4>
+      <p>Add and retire tools, print tags, change opening days, windows and loan length, manage members and rates, and read the monthly report, all from the settings screens. A change to how the site works (a new kind of membership, a new page type) needs a developer.</p>
+      <h4>If we step away</h4>
+      <p>The treasurer holds every account, and the code is handed over at launch. Any web developer who knows these widely used tools can take it over (Question 5, Section 8). Security updates and fixes after the 60 days need a developer, by arrangement.</p>
+    </div>
+  </div>
+</section>

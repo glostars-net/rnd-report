@@ -1,0 +1,12 @@
+{
+  "name": "neutral",
+  "studio": "Fieldwork Studio",
+  "author": "Sam Rivera",
+  "email": "hello@fieldwork.example",
+  "website": "https://fieldwork.example",
+  "logo": null,
+  "mark": null,
+  "fonts": { "serif": "Newsreader", "sans": "Public Sans" },
+  "page": "Letter",
+  "tagline": "Websites for small organizations that run on volunteers"
+}

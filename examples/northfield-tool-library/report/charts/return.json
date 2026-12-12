@@ -1,0 +1,19 @@
+{
+  "kind": "fc",
+  "title": "Returning a tool, late items and repairs",
+  "actors": {
+    "msg": { "label": "Email and texts", "kind": "service" },
+    "site": { "label": "The website", "kind": "site" },
+    "member": { "label": "Member", "kind": "person" },
+    "desk": { "label": "Desk volunteer", "kind": "person" },
+    "db": { "label": "Database", "kind": "data" }
+  },
+  "steps": [
+    { "actor": "msg", "title": "Reminds the day before", "text": "By email, and by text if chosen, with a one-tap renewal when nobody is waiting." },
+    { "actor": "site", "title": "Watches the due date", "text": "If the tool is not back, reminders go on day 1 and day 7, and the loan joins the desk's late list.", "if": { "label": "At 14 days late:", "text": "borrowing pauses until it comes back (if the board goes fine-free, Decision 1). If it keeps fees, $1 a day shows on the account from the due date." } },
+    { "actor": "member", "title": "Brings it back", "text": "At any opening; no window needed for returns." },
+    { "actor": "desk", "title": "Checks it in", "text": "Scans the tag and checks the parts list.", "if": { "label": "If something is wrong:", "text": "taps “Needs repair” and writes what they saw; the tool leaves the shelf." } },
+    { "actor": "db", "title": "Records the return", "text": "Closes the loan; anyone waiting for the tool is told it is back." },
+    { "actor": "site", "title": "Routes repairs", "text": "The repair queue shows the tool, the note and the reservations it affects; those members are offered another tool or date." }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "kind": "fc",
+  "title": "TK: the first journey, from start to finish",
+  "actors": {
+    "visitor": {
+      "label": "Visitor",
+      "kind": "person"
+    },
+    "site": {
+      "label": "The product",
+      "kind": "site"
+    },
+    "db": {
+      "label": "Database",
+      "kind": "data"
+    },
+    "svc": {
+      "label": "TK: service",
+      "kind": "service"
+    }
+  },
+  "steps": [
+    {
+      "actor": "visitor",
+      "title": "TK: starts",
+      "text": "What the person does and sees."
+    },
+    {
+      "actor": "site",
+      "title": "TK: checks and records",
+      "text": "What the product does, in plain words.",
+      "if": {
+        "label": "If something is wrong:",
+        "text": "what the person sees and what is kept."
+      }
+    },
+    {
+      "actor": "svc",
+      "title": "TK: outside step",
+      "text": "What the service does and reports back."
+    },
+    {
+      "actor": "db",
+      "title": "TK: saves",
+      "text": "What is stored, and when."
+    },
+    {
+      "actor": "visitor",
+      "title": "TK: finishes",
+      "text": "What the person receives."
+    }
+  ],
+  "note": "TK: one line on the part of this journey that matters most."
+}

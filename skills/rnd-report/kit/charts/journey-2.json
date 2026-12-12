@@ -1,0 +1,48 @@
+{
+  "kind": "fc",
+  "title": "TK: the second journey, from start to finish",
+  "actors": {
+    "visitor": {
+      "label": "Visitor",
+      "kind": "person"
+    },
+    "site": {
+      "label": "The product",
+      "kind": "site"
+    },
+    "db": {
+      "label": "Database",
+      "kind": "data"
+    },
+    "svc": {
+      "label": "TK: service",
+      "kind": "service"
+    }
+  },
+  "steps": [
+    {
+      "actor": "visitor",
+      "title": "TK: starts",
+      "text": "What the person does and sees."
+    },
+    {
+      "actor": "site",
+      "title": "TK: checks",
+      "text": "What the product does, in plain words.",
+      "if": {
+        "label": "If not allowed:",
+        "text": "nothing is saved."
+      }
+    },
+    {
+      "actor": "db",
+      "title": "TK: stores",
+      "text": "What is stored, and who can read it."
+    },
+    {
+      "actor": "site",
+      "title": "TK: confirms",
+      "text": "What the person is told."
+    }
+  ]
+}

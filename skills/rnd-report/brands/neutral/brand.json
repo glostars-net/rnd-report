@@ -1,0 +1,12 @@
+{
+  "name": "neutral",
+  "studio": "Your Studio",
+  "author": "Your Name",
+  "email": "hello@example.com",
+  "website": "https://example.com",
+  "logo": null,
+  "mark": null,
+  "fonts": { "serif": "Newsreader", "sans": "Public Sans" },
+  "page": "Letter",
+  "tagline": ""
+}

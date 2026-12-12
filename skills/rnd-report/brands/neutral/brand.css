@@ -1,0 +1,57 @@
+/* Neutral brand pack for rnd-report: white paper, graphite ink, one cobalt accent.
+   Fonts: Newsreader and Public Sans (SIL Open Font License, see fonts/). */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("fonts/public-sans-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+:root {
+  --canvas: #ffffff;
+  --panel: #ffffff;
+  --wash: #f3f4f6;
+  --ink: #14161a;
+  --ink-2: #3a3f47;
+  --ink-3: #646b76;
+  --rule: #dfe2e7;
+
+  --dark: #15181d;
+  --dark-ink: #f3f4f6;
+  --dark-muted: #a7adb8;
+  --dark-rule: #343a43;
+
+  --accent: #2447c7;
+  --accent-tint: #e8edfb;
+  --accent-ink: #1d3a9e;
+  --accent-2: #5b6b8c;
+
+  --ok: #1d6b45;
+  --ok-tint: #e5f3ec;
+  --warn: #8a5a00;
+  --warn-tint: #fbf1dc;
+  --info: #28507f;
+  --info-tint: #e6eef7;
+
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog: Northfield Tool Library</title>
+<link rel="stylesheet" href="comps.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to results</a>
+<div data-chrome="site-head" data-current="Catalog"></div>
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="home.html">Home</a> / Catalog</p>
+    <div class="row">
+      <h1>Find a tool</h1>
+      <form class="search" role="search" onsubmit="return false">
+        <label><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Search the catalog</span>
+          <input type="search" value="" placeholder="Search 1,100 tools by name or job"></label>
+        <button class="btn" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="wrap cat">
+  <aside class="filters" aria-label="Filters">
+    <fieldset>
+      <legend>When you need it</legend>
+      <label class="check"><input type="radio" name="when"> Any time</label>
+      <label class="check"><input type="radio" name="when"> On the shelf now</label>
+      <label class="check"><input type="radio" name="when" checked> Free this Saturday, Jan 16</label>
+      <label class="check"><input type="radio" name="when"> Pick a date&hellip;</label>
+    </fieldset>
+    <fieldset>
+      <legend>Kind of job</legend>
+      <label class="check"><input type="checkbox" checked> Home repair <span class="n">214</span></label>
+      <label class="check"><input type="checkbox" checked> Yard and garden <span class="n">188</span></label>
+      <label class="check"><input type="checkbox"> Woodworking <span class="n">162</span></label>
+      <label class="check"><input type="checkbox"> Painting and walls <span class="n">97</span></label>
+      <label class="check"><input type="checkbox"> Cleaning <span class="n">41</span></label>
+      <label class="check"><input type="checkbox"> Plumbing <span class="n">38</span></label>
+      <label class="check"><input type="checkbox"> Kitchen and canning <span class="n">55</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Power</legend>
+      <label class="check"><input type="checkbox"> Battery <span class="n">84</span></label>
+      <label class="check"><input type="checkbox"> Plug-in <span class="n">121</span></label>
+      <label class="check"><input type="checkbox"> Hand tool <span class="n">197</span></label>
+    </fieldset>
+    <fieldset style="border:0">
+      <legend>First time with it?</legend>
+      <label class="check"><input type="checkbox"> Comes with a demo at pick-up <span class="n">46</span></label>
+    </fieldset>
+  </aside>
+
+  <main id="main">
+    <div class="toolbar">
+      <p class="count" aria-live="polite" style="margin:0">132 tools free this Saturday</p>
+      <button class="pill">Free Sat, Jan 16 <svg aria-hidden="true"><use href="#i-x"/></svg><span class="sr">Remove filter</span></button>
+      <button class="pill">Home repair <svg aria-hidden="true"><use href="#i-x"/></svg><span class="sr">Remove filter</span></button>
+      <button class="pill">Yard and garden <svg aria-hidden="true"><use href="#i-x"/></svg><span class="sr">Remove filter</span></button>
+      <label><span class="sr">Sort</span><select class="select"><option>Most borrowed</option><option>A to Z</option><option>Newest</option></select></label>
+    </div>
+
+    <div class="tools">
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">DR-014</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-drill"/></svg></div>
+        <div class="body"><h3>Cordless drill and driver, 18V</h3><p class="meta">Home repair &middot; Battery</p><div class="avail"><span class="status in">2 of 3 free</span><small>Borrowed 61 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">LD-006</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-ladder"/></svg></div>
+        <div class="body"><h3>Step ladder, 6 ft</h3><p class="meta">Home repair &middot; Hand tool</p><div class="avail"><span class="status in">Free</span><small>Borrowed 48 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">HT-003</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-hedge"/></svg></div>
+        <div class="body"><h3>Hedge trimmer, 22 in</h3><p class="meta">Yard and garden &middot; Battery</p><div class="avail"><span class="status few">1 of 2 free</span><small>Borrowed 33 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">PW-002</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-washer"/></svg></div>
+        <div class="body"><h3>Pressure washer, 2,000 psi</h3><p class="meta">Cleaning &middot; Plug-in</p><div class="avail"><span class="status few">Back by 10 am</span><small>Borrowed 57 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">WB-001</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-barrow"/></svg></div>
+        <div class="body"><h3>Wheelbarrow, 6 cu ft</h3><p class="meta">Yard and garden &middot; Hand tool</p><div class="avail"><span class="status in">Free</span><small>Borrowed 29 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">CS-004</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-saw"/></svg></div>
+        <div class="body"><h3>Circular saw, 7&frac14; in</h3><p class="meta">Woodworking &middot; Plug-in &middot; Demo</p><div class="avail"><span class="status in">Free</span><small>Borrowed 40 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">SD-009</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-sander"/></svg></div>
+        <div class="body"><h3>Random orbit sander, 5 in</h3><p class="meta">Woodworking &middot; Plug-in</p><div class="avail"><span class="status in">3 of 4 free</span><small>Borrowed 35 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">TS-001</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-tile"/></svg></div>
+        <div class="body"><h3>Manual tile cutter, 24 in</h3><p class="meta">Home repair &middot; Hand tool &middot; Demo</p><div class="avail"><span class="status in">Free</span><small>Borrowed 12 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">SF-002</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-stud"/></svg></div>
+        <div class="body"><h3>Stud finder with AC alert</h3><p class="meta">Home repair &middot; Battery</p><div class="avail"><span class="status in">Free</span><small>Borrowed 44 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">LV-011</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-level"/></svg></div>
+        <div class="body"><h3>Spirit level, 48 in</h3><p class="meta">Home repair &middot; Hand tool</p><div class="avail"><span class="status in">2 of 2 free</span><small>Borrowed 19 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">SK-005</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-sockets"/></svg></div>
+        <div class="body"><h3>Socket set, 40 pieces</h3><p class="meta">Home repair &middot; Hand tool</p><div class="avail"><span class="status in">Free</span><small>Borrowed 26 times</small></div></div></a>
+      <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">CC-001</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-carpet"/></svg></div>
+        <div class="body"><h3>Carpet cleaner, upright</h3><p class="meta">Cleaning &middot; Plug-in</p><div class="avail"><span class="status few">Back Friday</span><small>Borrowed 38 times</small></div></div></a>
+    </div>
+
+    <nav class="pager" aria-label="Pages"><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">&hellip;</a><a href="#">11</a></nav>
+  </main>
+</div>
+
+<div data-chrome="site-foot"></div>
+<script src="chrome.js"></script>
+</body>
+</html>
