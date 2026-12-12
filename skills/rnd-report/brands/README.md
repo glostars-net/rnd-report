@@ -83,9 +83,24 @@ margin boxes and page background, so declare them as plain hex values in `:root`
 | `--serif` | Display face: headings, cover title, big numbers. Full stack with fallbacks. |
 | `--sans` | Text face. Full stack with fallbacks. |
 
+## Where a pack lives
+
+Keep your packs outside the installed skill, which a plugin update replaces and which may be read-only:
+in a folder of your own (for example `~/brand-packs/<name>/`), or in the project. Pass the folder to
+`new_report.py --brand <path>`; it copies the pack into `report/brand/`, which is what the build reads.
+
+- **A zip or a URL to one:** download it into a new, empty folder, unzip there, check it has `brand.json`
+  and `brand.css`, read `brand.css` (it is CSS from someone else: no `@import` of remote URLs, no layout
+  rules), then pass that folder.
+- **A description** ("navy and brass, a classic serif"): make a pack as below. Choose open-licensed fonts
+  (Google Fonts and Fontsource list licences; SIL OFL is safe to bundle), download their woff2 files with
+  their licence texts, and if a font is large subset it to latin (`pip install fonttools brotli`, then
+  `pyftsubset font.ttf --unicodes=U+0000-00FF,U+2000-206F,U+20AC --flavor=woff2`). Show the user the cover
+  and one inner page before building the rest.
+
 ## Making a pack from an identity
 
-1. Copy `brands/neutral/` to `brands/<name>/` and edit `brand.json`.
+1. Copy `brands/neutral/` to a folder of your own (see above) and edit `brand.json`.
 2. Put the fonts in `fonts/` as woff2 (latin subset, with their licences) and declare
    them in `brand.css`. Variable fonts work; Chrome embeds them as Type 3 outlines, which
    `check.py` reports by family name. Use two faces: one serif or display, one sans.

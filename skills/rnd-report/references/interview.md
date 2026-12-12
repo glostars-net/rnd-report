@@ -6,14 +6,14 @@ the user approves the brief.
 
 ## Choose the engine
 
-Use the strongest interview the host offers, in this order:
+The questions come from this file and the result is always `brief.md` in the template below. What varies
+is the machinery that asks them:
 
-1. **A planning-interview skill.** If the host has `omc-plan` (oh-my-claudecode), invoke it in interview
-   mode with `--interactive`, seeded with the subject, the intake paragraph from step 1, and this file's
-   question bank: "Plan an rnd-report for <subject>. Interview me one question at a time using the
-   question bank in <path to this file>. Skip what the intake already answers. The plan's output is the
-   report brief in the template at the end of that file." If it has `deep-interview` instead, seed it the
-   same way. Their plan file becomes `brief.md`.
+1. **A planning-interview skill, when the host has one.** With `omc-plan` (oh-my-claudecode), invoke it in
+   interview mode with `--interactive`; with `deep-interview`, invoke that. Seed it with the subject, the
+   intake paragraph from step 1, and: "Interview me one question at a time from the question bank in
+   <path to this file>; skip what the intake already answers." When it finishes, write `brief.md` from
+   its answers using the template below; its own plan file is an input, not the brief.
 2. **The built-in protocol** below, in any agent. Use a structured question tool (multiple choice with a
    recommended option first) when the host has one; plain numbered options otherwise.
 
@@ -80,10 +80,11 @@ Ask in this order; skip whatever intake already settled. Defaults in brackets.
 
 ### Author and look
 18. Author identity for the cover, metadata and closing page: name, studio or company, email, website,
-    phone if wanted. [from the brand pack]
+    phone if wanted. [from the brand pack] These go into `report/brand/brand.json` at step 6.
 19. Brand pack: the default, a pack the user supplies, or one generated from a design direction
     (brands/README.md). And the design direction for the product comps, if different.
-20. Locale: spelling and date format. [the client's]
+20. Locale: spelling, date format and currency. [the client's] Set `lang` and write `date` in that
+    locale in `report.json`.
 
 ### Working set-up (only when the host can use it)
 21. Repository for the work (owner, visibility, branch rules), machines or workers available, and any

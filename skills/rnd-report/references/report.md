@@ -41,8 +41,10 @@ section map shows where each in-scope one is answered.
 
 ## Section map
 
-The starter parts from `kit/new_report.py` follow this map. Renumber freely; keep gaps in the numbers
-(`050`, `055`, `060`) so a part can be slotted in.
+The starter parts from `kit/new_report.py` follow this map. File prefixes set the order; keep gaps
+(`050`, `055`, `060`) so a part can be slotted in. Section numbers are not typed: the build numbers every
+chapter whose label reads `Section N` (or `Section #`) in document order, and `{{sec.<chapter-id>}}` gives
+a chapter's number for cross-references ("see Section {{sec.budget}}").
 
 | Part | Section | Job | Dimensions | Pages |
 |---|---|---|---|---|
@@ -52,8 +54,9 @@ The starter parts from `kit/new_report.py` follow this map. Renumber freely; kee
 | `030` | The product | The structure, then one page per area with screenshots and a paragraph each | 6, 9, 10, 16 | 6 to 10 |
 | `040` | Design | The idea, colour, type, motion, accessibility, sensitivity rules | 7, 15 | 2 |
 | `050` | How it is built | The stack in plain terms, each part with what it is and why | 17, 20, 21 | 2 |
-| `055` | Flow charts | A system map and step-by-step flows for the main journeys | 9 to 12 | 2 to 3 |
-| `060`+ | Your questions on … | One section per group of the client's questions, verbatim, in their order | as asked | 2 each |
+| `055` | Flow charts | A system map and step-by-step flows for the main journeys (continues the previous section; not in the contents) | 9 to 12 | 2 to 3 |
+| `060` | Security and privacy | What is protected, from whom, how; the payment path; what is not claimed | 11, 12 | 1 to 2 |
+| `070`+ | Your questions on … | One section per group of the client's questions, verbatim, in their order (copy `070-qa-domain.html` per group) | as asked | 2 each |
 | `100` | Budget | Fee statement, fixed monthly costs in tiers with totals, variable costs, what is not included, verification date | 18, 19 | 2 |
 | `110` | Timeline | Phases as bars, milestones with what each waits on, the critical path in one line | 23 | 1 |
 | `120` | Decisions | Every decision the reader must make, each with a recommendation | 13, 14, 22, 25 | 2 to 3 |
@@ -80,28 +83,28 @@ All in `kit/report.css`; the starter parts show each in use.
 | Tag | `.tag`, `.tag.yes`, `.tag.build`, `.tag.warn`, `.tag.accent` | Short-answer tables and comparison matrices |
 | Table | `table`, `.compact`, `.num-t`, `td.r`, `tr.total`, `td.rowhead` | Budgets, comparisons, roles, milestones |
 | Figures | `figure` + `figcaption`; grids `.shots.desk-phone`, `.two`, `.three`, `.phones` | Screenshots; captions say what is real and what is illustrative |
-| Stack | `.stack` rows of `.cell` (`.ours` = written by us) | Architecture in one picture |
-| Flow strip | `.flow` of `.step` (`.them` = a third party's system) | 3 to 5 steps across the page |
-| System map | `.sysmap` (generated) | Who uses the product and which outside services it talks to |
-| Flow chart | `ol.fc` (generated) with actor chips `.k-person`, `.k-site`, `.k-data`, `.k-service` and `.legend` | Step-by-step journeys; `.if` for the exception path |
-| Timeline | `.phases` (generated) | Phases and milestones |
+| Stack | chart kind `stack` → `.stack` rows of `.cell` (`ours` = written by us) | Architecture in one picture |
+| Flow strip | chart kind `strip` → `.flow` of `.step` (`them` = a third party's system) | 3 to 5 steps across the page |
+| System map | chart kind `sysmap` → `.sysmap` | Who uses the product and which outside services it talks to |
+| Flow chart | chart kind `fc` → `ol.fc` with actor chips (`person`, `site`, `data`, `service`) and a legend | Step-by-step journeys; `if` for the exception path |
+| Timeline | chart kind `gantt` → `.phases` | Phases and milestones (plan.md, **From sizes to dates**) |
+| Budget table | chart kind `budget` → a cost table with computed monthly and yearly totals | The running costs; the one source of every cost figure |
 | Swatches | `.swatches` of `.swatch` | Design colours with hex and role |
 | Closing | `.closing` | Last page |
 
 Generate charts from data: write `charts/<name>.json` and put `<!-- chart: charts/<name>.json -->` in
-a part; the build expands it (`kit/charts.py` documents every chart kind). Nobody hand-computes a bar
-position or an arrow.
+a part; the build expands it (`kit/charts.py`'s header documents every kind and field). Nobody
+hand-computes a bar position, an arrow or a total.
 
 ## Layout rules
 
 - **One idea per page spread, one bold element per page.** Let the page breathe; dense is not thorough.
-- **Two colour layers.** The brand pack dresses the document. The client's accent appears only on what
-  belongs to the client: their quote, the fee or gift panel, services in their name, exception labels.
+- **Two colour layers.** The brand pack dresses the document; the client's accent marks only what
+  belongs to the client (brands/README.md, **Two colour layers**).
 - **Keep-together blocks move whole.** A panel, figure, decision or table row that does not fit jumps to
   the next page and leaves a gap. After every edit, check page count and short pages
   (verification.md); fix by trimming text, splitting a block or moving a break, never by shrinking type.
 - **Start each product area on a fresh page** (`h3.break`) when it carries screenshots.
 - **Captions carry provenance**: "sample content", "illustration", "background removed, otherwise
   unaltered".
-- **Figures at print resolution**: about 1500 px wide for a full-width desktop shot, 520 px for a phone
-  shot in a four-up grid, JPEG quality 86.
+- **Figures at print resolution**, made with `kit/figures.py` (screens.md).

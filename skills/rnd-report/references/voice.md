@@ -22,11 +22,10 @@ proposed, what it costs them and what they must decide, without looking anything
 ## Numbers
 
 - Exact in tables (`$51.93`), rounded in prose ("about $52 a month"), and the same everywhere: both come
-  from one source (the price pass and the plan's cost table), never retyped.
+  from one source (`report/charts/budget.json`, filled from the price pass), never retyped.
 - Every price says when and where it was read: "at the vendors' list prices read on <date>". Usage-based
   figures say "est."; free plans show `$0.00` with a note on what the free plan includes.
 - A **Not in these figures** line lists what the totals leave out.
-- Monthly totals and their yearly equivalents are computed, not added by hand.
 
 ## Honesty
 
