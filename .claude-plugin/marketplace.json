@@ -1,0 +1,12 @@
+{
+  "name": "glostars",
+  "owner": { "name": "GLOSTARS Development Studios", "url": "https://glostars.net" },
+  "metadata": { "description": "Agent skills from GLOSTARS Development Studios." },
+  "plugins": [
+    {
+      "name": "rnd-report",
+      "source": "./",
+      "description": "From a one-line brief to a presentation-ready R&D proposal PDF: interview, research, build plan, product screenshots, flow charts, budget and decisions."
+    }
+  ]
+}

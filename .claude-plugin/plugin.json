@@ -1,0 +1,11 @@
+{
+  "name": "rnd-report",
+  "displayName": "rnd-report",
+  "version": "1.0.0",
+  "description": "From a one-line brief to a presentation-ready R&D proposal PDF: interview, sourced research, build plan, product screenshots, flow charts, budget, timeline and decisions. Bring your own brand or use the neutral default.",
+  "author": { "name": "GLOSTARS Development Studios", "url": "https://glostars.net" },
+  "homepage": "https://github.com/glostars-net/rnd-report",
+  "repository": "https://github.com/glostars-net/rnd-report",
+  "license": "MIT",
+  "keywords": ["proposal", "report", "pdf", "research", "planning", "consulting", "rfp", "pitch", "skills"]
+}
