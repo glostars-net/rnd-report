@@ -1,0 +1,63 @@
+{
+  "kind": "gantt",
+  "units": 10,
+  "unit_label": "Week",
+  "rows": [
+    {
+      "name": "Design and setup",
+      "start": 1,
+      "length": 2,
+      "label": "Design, accounts",
+      "owner": "us"
+    },
+    {
+      "name": "Catalog and reservations",
+      "start": 3,
+      "length": 3,
+      "label": "Catalog, tool pages, windows",
+      "owner": "us"
+    },
+    {
+      "name": "Membership and dues",
+      "start": 5,
+      "length": 2,
+      "label": "Join, pay, renew",
+      "owner": "us"
+    },
+    {
+      "name": "Volunteer desk",
+      "start": 6,
+      "length": 3,
+      "label": "Desk, offline, late, repairs",
+      "owner": "us"
+    },
+    {
+      "name": "Testing and launch",
+      "start": 9,
+      "length": 2,
+      "label": "Tests, training, launch",
+      "owner": "us"
+    },
+    {
+      "name": "Board: decisions",
+      "start": 1,
+      "length": 1,
+      "label": "Decisions 1, 2, 7",
+      "owner": "client"
+    },
+    {
+      "name": "Library: catalog data",
+      "start": 1,
+      "length": 4,
+      "label": "Spreadsheet, photos",
+      "owner": "client"
+    },
+    {
+      "name": "Volunteers: test shifts",
+      "start": 9,
+      "length": 2,
+      "label": "Practice days",
+      "owner": "client"
+    }
+  ]
+}

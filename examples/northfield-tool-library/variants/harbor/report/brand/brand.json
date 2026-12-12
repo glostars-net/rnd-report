@@ -1,0 +1,13 @@
+{
+  "name": "harbor",
+  "studio": "Harbor & Pine",
+  "author": "Imogen Hale",
+  "email": "studio@harborandpine.example",
+  "website": "https://harborandpine.example",
+  "logo": null,
+  "mark": "mark.png",
+  "cover_mark": "cover-mark.png",
+  "fonts": { "serif": "Brygada 1918", "sans": "Hanken Grotesk" },
+  "page": "Letter",
+  "tagline": "Design and engineering for community organizations"
+}

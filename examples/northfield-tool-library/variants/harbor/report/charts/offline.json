@@ -1,0 +1,9 @@
+{
+  "kind": "strip",
+  "steps": [
+    { "title": "At opening", "text": "Each tablet downloads today's pick-ups, the members due, and the catalog." },
+    { "title": "Wifi drops", "text": "Check-outs and returns are saved on the tablet. The yellow bar says how many are waiting." },
+    { "title": "Back online", "text": "The tablet sends them in the order they happened, without anyone pressing a button." },
+    { "title": "If anything clashed", "text": "A tool reserved online meanwhile is flagged to the coordinator, with both records kept.", "them": true }
+  ]
+}
