@@ -226,8 +226,8 @@ def main() -> int:
     ap.add_argument("--html", type=Path, default=None, help="build/report.html, scanned for leftover placeholders too")
     ap.add_argument("--min-words", type=int, default=80)
     ap.add_argument("--allow-short", default="1,LAST", help="page numbers allowed to be short, and LAST")
-    ap.add_argument("--forbid", nargs="*", default=[], metavar="TEXT")
-    ap.add_argument("--require", nargs="*", default=[], metavar="TEXT")
+    ap.add_argument("--forbid", action="extend", nargs="+", default=[], metavar="TEXT", help="repeatable")
+    ap.add_argument("--require", action="extend", nargs="+", default=[], metavar="TEXT", help="repeatable")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 

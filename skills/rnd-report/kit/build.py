@@ -343,6 +343,45 @@ def auto_toc(text: str) -> str:
     return re.sub(r"<nav\b[^>]*\bdata-auto\b[^>]*>\s*</nav>", lambda _: nav, text, count=1)
 
 
+SECTION_LABEL = re.compile(r'(<p class="num">\s*Section\s+)(\d+|#)')
+
+
+def number_sections(texts: list[str]) -> tuple[list[str], dict[str, str]]:
+    """Number chapter labels "Section N" (or "Section #") in document order.
+
+    Returns the texts with renumbered labels and {chapter-id: number} for {{sec.<id>}}."""
+    numbers: dict[str, str] = {}
+    counter = 0
+    out = []
+    for text in texts:
+        def chapter(m: re.Match) -> str:
+            nonlocal counter
+            attrs, head = m.group(1), m.group(2)
+            cls = re.search(r'class="([^"]*)"', attrs)
+            if not cls or "chapter" not in cls.group(1).split() or not SECTION_LABEL.search(head):
+                return m.group(0)
+            counter += 1
+            ident = re.search(r'\bid="([^"]+)"', attrs)
+            if ident:
+                numbers[ident.group(1)] = str(counter)
+            return m.group(0).replace(head, SECTION_LABEL.sub(lambda s: s.group(1) + str(counter), head, count=1), 1)
+        out.append(CHAPTER.sub(chapter, text))
+    return out, numbers
+
+
+IMG_SRC = re.compile(r'<img\b[^>]*\bsrc="([^"]+)"', re.I)
+
+
+def missing_images(page_html: str, build: Path) -> list[str]:
+    gone = []
+    for src in IMG_SRC.findall(re.sub(r"<!--.*?-->", "", page_html, flags=re.S)):
+        if re.match(r"^(data:|https?:)", src):
+            continue
+        if not (build / html.unescape(src).split("#")[0].split("?")[0]).resolve().is_file():
+            gone.append(src)
+    return gone
+
+
 def slugify(text: str) -> str:
     slug = re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-")
     return slug or "report"
@@ -382,11 +421,10 @@ def main() -> int:
         die(f"no parts found: put numbered files like 010-summary.html in {root / 'parts'}")
 
     ctx = build_context(report, brand)
+    raw = [expand_charts(p.read_text(encoding="utf-8"), root, p.name) for p in part_files]
+    raw, ctx["sec"] = number_sections(raw)
     unknown: dict[str, list[str]] = {}
-    body = "\n".join(
-        fill(expand_charts(p.read_text(encoding="utf-8"), root, p.name), ctx, p.name, unknown)
-        for p in part_files
-    )
+    body = "\n".join(fill(text, ctx, p.name, unknown) for text, p in zip(raw, part_files))
     body = auto_toc(body)
     if unknown:
         lines = [f"  {{{{{k}}}}}  in {', '.join(sorted(set(v)))}" for k, v in sorted(unknown.items())]
@@ -415,6 +453,9 @@ def main() -> int:
     page_html = head + body + "\n</body>\n</html>\n"
     html_path = build / "report.html"
     html_path.write_text(page_html, encoding="utf-8")
+    gone = missing_images(page_html, build)
+    if gone:
+        die("image file(s) not found (paths are relative to build/):\n  " + "\n  ".join(gone))
 
     out = (args.out or build / f"{slugify(title)}.pdf").resolve()
     out.parent.mkdir(parents=True, exist_ok=True)

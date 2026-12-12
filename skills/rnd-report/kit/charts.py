@@ -20,6 +20,11 @@ A spec is one JSON object with a "kind" (a top-level list is a "strip"):
           start is 1-based; left = (start-1)/units, width = length/units.
   strip   [{"title","text","them"}] or {"steps": [...]}   -> .flow
   stack   {"rows": [{"label", "cells": [{"title","text","ours"}]}]}
+  budget  {"columns": ["At launch","Recommended"], "currency": "$", "decimals": 2,
+           "rows": [{"service","what","values": [20, 20],"note","est": false}],
+           "total_label": "Total each month", "yearly": true, "yearly_label": "Total each year"}
+          -> table.num-t with the monthly totals and yearly (x12, rounded) totals computed.
+          Keep the line items here (from research/08-prices.md) so every total has one source.
 
 Top-level "actors": {"id": {"label", "kind": "person|site|data|service"}} drives the
 .k-* colour classes of fc steps and a .legend of the actors actually used
@@ -201,7 +206,46 @@ def render_stack(spec: dict, actors: Actors) -> str:
     return "\n".join(out) + "\n"
 
 
-RENDERERS = {"fc": render_fc, "sysmap": render_sysmap, "gantt": render_gantt, "strip": render_strip, "stack": render_stack}
+def money(value: float, symbol: str, decimals: int) -> str:
+    return f"{symbol}{value:,.{decimals}f}"
+
+
+def render_budget(spec: dict, actors: Actors) -> str:
+    """A cost table whose totals are computed, never typed: the one source for every figure."""
+    columns = need(spec, "columns", "budget")
+    rows = need(spec, "rows", "budget")
+    symbol = spec.get("currency", "$")
+    decimals = int(spec.get("decimals", 2))
+    head = "".join(f'<th class="r">{esc(c)}</th>' for c in columns)
+    out = ['<table class="compact num-t budget">',
+           f'<thead><tr><th>{esc(spec.get("service_label", "Service"))}</th>'
+           f'<th>{esc(spec.get("what_label", "What it is for"))}</th>{head}</tr></thead><tbody>']
+    totals = [0.0] * len(columns)
+    for row in rows:
+        values = need(row, "values", "budget row")
+        if len(values) != len(columns):
+            fail(f'budget row "{row.get("service", "?")}" has {len(values)} values for {len(columns)} columns')
+        cells = []
+        for i, v in enumerate(values):
+            totals[i] += float(v)
+            mark = " est." if row.get("est") else ""
+            cells.append(f'<td class="r">{money(float(v), symbol, decimals)}{mark}</td>')
+        note = f'<span class="small">{row["note"]}</span>' if row.get("note") else ""
+        out.append(f'<tr><td class="rowhead">{esc(row.get("service", ""))}</td><td>{row.get("what", "")}{note}</td>{"".join(cells)}</tr>')
+    label = esc(spec.get("total_label", "Total each month"))
+    out.append(f'<tr class="total"><td>{label}</td><td></td>' + "".join(
+        f'<td class="r">{money(t, symbol, decimals)}</td>' for t in totals) + "</tr>")
+    if spec.get("yearly", True):
+        ylabel = esc(spec.get("yearly_label", "Total each year"))
+        out.append(f'<tr class="total"><td>{ylabel}</td><td></td>' + "".join(
+            f'<td class="r">{money(round(t * 12), symbol, 0)}</td>' for t in totals) + "</tr>")
+    out.append("</tbody></table>")
+    if spec.get("print_totals"):
+        warn("budget totals: " + ", ".join(f"{c} {money(t, symbol, decimals)}" for c, t in zip(columns, totals)))
+    return "\n".join(out)
+
+
+RENDERERS = {"fc": render_fc, "sysmap": render_sysmap, "gantt": render_gantt, "strip": render_strip, "stack": render_stack, "budget": render_budget}
 
 
 def render(spec) -> str:

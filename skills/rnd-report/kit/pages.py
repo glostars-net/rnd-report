@@ -10,7 +10,8 @@ Engines:
            Apple's PDF engine, the one Preview and iOS Mail use. Check with this one:
            it is the engine that exposes grey shadow blocks and clipped text.
   poppler  pdftoppm (brew install poppler / apt install poppler-utils)
-  pdfium   pypdfium2 (pip install pypdfium2)
+  pdfium   pypdfium2 (pip install pypdfium2). Chrome prints with PDFium, so this is NOT a second
+           engine: use it to look at pages, not to pass the second-engine gate.
   auto     apple on macOS, else poppler, else pdfium.
 Needs pypdf; the contact sheet needs Pillow.
 """
@@ -57,6 +58,7 @@ def pick_engine(requested: str) -> str:
     if shutil.which("pdftoppm"):
         return "poppler"
     if have_pdfium:
+        print("pages.py: using pdfium (Chrome's own engine); this does not count as a second-engine check", file=sys.stderr)
         return "pdfium"
     raise SystemExit("pages.py: no engine found. Install poppler (pdftoppm) or `pip install pypdfium2`.")
 

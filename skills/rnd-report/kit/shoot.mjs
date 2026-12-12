@@ -20,7 +20,8 @@
 // Output pixel size = viewport x scale. Presets (viewport x scale):
 //   desktop 1440x900 @2, laptop 1280x800 @2, tablet 834x1112 @2, phone 390x844 @3.
 // Playwright is resolved from the current project's node_modules or NODE_PATH. If it is
-// missing:  npm i -D playwright && npx playwright install chromium
+// missing:  npm i --prefix "${TMPDIR:-/tmp}/rnd-pw" playwright && npx --prefix "${TMPDIR:-/tmp}/rnd-pw" playwright install chromium
+//           then run with NODE_PATH="${TMPDIR:-/tmp}/rnd-pw/node_modules" (never install into a client's project)
 
 import { createRequire } from "node:module";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
@@ -52,7 +53,7 @@ function loadPlaywright() {
   }
   console.error(
     "shoot.mjs: playwright was not found in this project's node_modules or NODE_PATH.\n" +
-      "Install it with:  npm i -D playwright && npx playwright install chromium",
+      "Install it outside the project:  npm i --prefix \"${TMPDIR:-/tmp}/rnd-pw\" playwright && npx --prefix \"${TMPDIR:-/tmp}/rnd-pw\" playwright install chromium, then run with NODE_PATH=\"${TMPDIR:-/tmp}/rnd-pw/node_modules\"",
   );
   process.exit(2);
 }
