@@ -44,6 +44,7 @@ text) into `build/page.css`, overriding the pack. `--accent-2` is not overridden
 | `author` | Person who signs the report: cover, closing page, PDF author. |
 | `email`, `website` | Closing page author block (mailto and https links). |
 | `logo` | File in the pack for the cover lockup, or `null`. Must read on `--dark`. |
+| `logo_paper` | Optional. File for the lockup on the closing page; must read on `--canvas`. |
 | `mark` | File in the pack for the small running mark at top right of inner pages, or `null`. |
 | `cover_mark` | Optional. File for a large decorative mark on the cover. Leave out for none. |
 | `fonts.serif`, `fonts.sans` | Font family names exactly as `brand.css` declares them. `page.css` writes them as literals into the page margin boxes (footer and page number), because custom properties do not reach `@page` margin boxes. |
@@ -51,7 +52,8 @@ text) into `build/page.css`, overriding the pack. `--accent-2` is not overridden
 | `tagline` | Free text for a part to use as `{{brand.tagline}}`. |
 
 Every key is available in parts as `{{brand.key}}`. Derived values: `{{brand.lockup}}`
-(logo image or wordmark), `{{brand.cover_mark}}` (image or nothing), `{{sample_banner}}`.
+(logo image or wordmark), `{{brand.closing_lockup}}` (the `logo_paper` image or nothing),
+`{{brand.website_label}}` (the website without its scheme), `{{brand.cover_mark}}` (image or nothing), `{{sample_banner}}`.
 
 ## brand.css variables
 

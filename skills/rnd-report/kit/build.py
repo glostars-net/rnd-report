@@ -151,6 +151,14 @@ def build_context(report: dict, brand: dict) -> dict:
     else:
         lockup = f'<span class="lockup wordmark">{studio}</span>'
     ctx["brand"]["lockup"] = lockup
+    if brand.get("logo_paper"):
+        ctx["brand"]["closing_lockup"] = (
+            f'<img class="lock" src="../brand/{html.escape(str(brand["logo_paper"]))}" alt="{studio}">'
+        )
+    else:
+        ctx["brand"]["closing_lockup"] = ""
+    website = str(brand.get("website") or "")
+    ctx["brand"]["website_label"] = re.sub(r"^https?://(www\.)?", "", website).rstrip("/")
     cover_mark = brand.get("cover_mark")
     ctx["brand"]["cover_mark"] = (
         f'<img class="bigmark" src="../brand/{html.escape(str(cover_mark))}" alt="">' if cover_mark else ""
