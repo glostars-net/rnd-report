@@ -15,7 +15,7 @@ A spec is one JSON object with a "kind" (a top-level list is a "strip"):
   sysmap  {"people": [{"title","text"}],
            "hub": {"title","sub","parts": [{"title","text"}]},
            "links": [{"dir": "out|both|in", "text", "service": {"name","sub","kind"}}]}
-  gantt   {"units": 14, "unit_label": "Day",
+  gantt   {"units": 14, "unit_label": "Day",  (row "label_outside": true|false overrides the automatic choice)
            "rows": [{"name","start","length","label","owner": "us|client"}]}
           start is 1-based; left = (start-1)/units, width = length/units.
   strip   [{"title","text","them"}] or {"steps": [...]}   -> .flow
@@ -172,9 +172,23 @@ def render_gantt(spec: dict, actors: Actors) -> str:
         if owner not in ("us", "client"):
             fail(f'{where}: owner must be "us" or "client"')
         alt = " alt" if owner == "client" else ""
+        text = str(row.get("label", ""))
+        name = esc(need(row, "name", where))
+        left, width = (start - 1) / units, length / units
+        # A track is about 145 mm wide; 7.2 pt text runs about 1.3 mm a character.
+        outside = text and row.get("label_outside", width * 145 < len(text) * 1.3 + 4)
+        if outside:
+            if left + width > 0.7:
+                place = f"right:calc({pct(1 - left)} + 2mm)"
+            else:
+                place = f"left:calc({pct(left + width)} + 2mm)"
+            label = f'<span class="bar-label" style="{place}">{esc(text)}</span>'
+            inner = ""
+        else:
+            label, inner = "", esc(text)
         out.append(
-            f'  <div class="phase"><div class="name">{esc(need(row, "name", where))}</div><div class="track">'
-            f'<div class="bar{alt}" style="left:{pct((start - 1) / units)};width:{pct(length / units)}">{esc(row.get("label", ""))}</div></div></div>'
+            f'  <div class="phase"><div class="name">{name}</div><div class="track">'
+            f'<div class="bar{alt}" style="left:{pct(left)};width:{pct(width)}">{inner}</div>{label}</div></div>'
         )
     out.append("</div>")
     if spec.get("note"):

@@ -863,9 +863,20 @@ ol.fc > li + li::after {
 .phase .bar.alt {
   background: var(--accent-2);
 }
+.phase .bar-label {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  font-size: 7.2pt;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
 
 /* Swatches */
 .swatches {
+  break-inside: avoid;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 2.4mm;

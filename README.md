@@ -198,12 +198,14 @@ Everything is plain Python and Node with no framework. Run from anywhere; paths 
 
 | Command | Does |
 |---|---|
+| `python3 kit/doctor.py` | Checks Python packages, Chrome, a second PDF engine, Node and Playwright, and prints the fix for anything missing |
 | `python3 kit/new_report.py <dir> --brand neutral --title … --client …` | Scaffolds a report: `report.json`, the brand pack, 15 starter parts, chart data |
 | `python3 kit/build.py <dir>` | Assembles the parts, fills `{{placeholders}}`, expands charts, renders with Chrome, fills the contents page numbers, sets PDF metadata, writes `REPORT.md` |
 | `python3 kit/check.py <pdf> --html <dir>/build/report.html` | The delivery gates (add `--forbid` and `--require`); exit 1 on any failure |
 | `python3 kit/pages.py <pdf> --pages all --out <dir> --sheet sheet.jpg` | Renders pages with Apple's engine, poppler or pdfium, and makes a contact sheet |
 | `node kit/shoot.mjs shots.json` | Headless, exact-size screenshots from a shot list |
-| `python3 kit/charts.py chart.json` | Flow chart, system map, timeline, strip or stack from JSON (also expanded inside parts by `build.py`) |
+| `python3 kit/figures.py figures.json` | Crops and resizes raw shots into print-size report figures |
+| `python3 kit/charts.py chart.json` | Flow chart, system map, timeline, flow strip, stack diagram, or a budget table with computed totals, from JSON (also expanded inside parts by `build.py`) |
 | `python3 kit/build_order.py <plan-dir> --check` | Validates task tables and prints the build order's critical path |
 
 ### Components
@@ -248,7 +250,7 @@ skills/rnd-report/
   kit/                   build, check, pages, charts, shoot, scaffold, build order, report.css, starter parts
   brands/                the neutral pack and the brand pack specification
 examples/
-  northfield-tool-library/   the sample: brief, prices, comps, report sources and PDF
+  northfield-tool-library/   the sample: brief, prices, comps, report sources, PDF, and a variant in a custom brand
   brands/harbor/             a custom brand pack used for the override example
 docs/images/             the pictures in this README
 ```
