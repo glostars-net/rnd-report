@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk: Northfield Tool Library</title>
+<link rel="stylesheet" href="comps.css">
+</head>
+<body>
+<div class="desk">
+  <nav class="rail" aria-label="Desk">
+    <div data-chrome="brand"></div>
+    <a href="#" aria-current="page"><svg aria-hidden="true"><use href="#i-desk"/></svg>Desk</a>
+    <a href="#"><svg aria-hidden="true"><use href="#i-ret"/></svg>Returns<span class="n">14</span></a>
+    <a href="#"><svg aria-hidden="true"><use href="#i-alert"/></svg>Late<span class="n alert">5</span></a>
+    <a href="#"><svg aria-hidden="true"><use href="#i-wrench"/></svg>Repairs<span class="n">38</span></a>
+    <a href="#"><svg aria-hidden="true"><use href="#i-users"/></svg>Members</a>
+    <a href="#"><svg aria-hidden="true"><use href="#i-grid"/></svg>Catalogue</a>
+    <a href="#"><svg aria-hidden="true"><use href="#i-chart"/></svg>Reports</a>
+    <div class="who"><b>Rex Hinge</b>Desk volunteer &middot; Sign out</div>
+  </nav>
+
+  <div class="desk-main">
+    <div class="offline" role="status"><svg aria-hidden="true"><use href="#i-wifioff"/></svg>Working offline. <span>3 check-outs are saved on this tablet and will sync when the connection returns. Last synced 9:41 am.</span><button class="btn">Try now</button></div>
+
+    <div class="desk-top">
+      <div><h1>Saturday desk</h1><p class="sub" style="margin:4px 0 0">January 16 &middot; window 9:30 to 10:00 am &middot; 6 pick-ups booked</p></div>
+      <div class="clock"><b>9:47 am</b>Open until 1:00 pm</div>
+    </div>
+
+    <div class="desk-grid">
+      <div style="display:grid;gap:18px">
+        <section class="card" aria-labelledby="co">
+          <header><h2 id="co">Check out</h2><span class="count">2 tools</span><a class="more" href="#">Start over</a></header>
+          <div class="scan">
+            <label class="scan-field"><svg aria-hidden="true"><use href="#i-scan"/></svg><span class="sr">Scan or search</span>
+              <input placeholder="Scan a tool tag or member card, or type a name"></label>
+            <div class="member">
+              <div class="avatar">JR</div>
+              <div><div class="name">June Rivet</div><div class="sub">Standard member since 2022 &middot; agreement signed</div></div>
+              <div class="ok"><span class="status in">Dues paid to March 2027</span><span class="status in">No late items</span></div>
+            </div>
+            <table class="lines">
+              <thead><tr><th>Tag</th><th>Tool</th><th>Check it has</th><th>Due back</th><th class="r"><span class="sr">Remove</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="tag">DR-014</span></td><td><b>Cordless drill, 18V</b><br><span class="muted" style="font-size:14px">Reserved online</span></td><td><label class="check"><input type="checkbox" checked> 2 batteries, charger, bits</label></td><td class="due">Sat, Jan 23</td><td><button class="x" aria-label="Remove DR-014"><svg aria-hidden="true"><use href="#i-x"/></svg></button></td></tr>
+                <tr><td><span class="tag">LD-006</span></td><td><b>Step ladder, 6 ft</b><br><span class="muted" style="font-size:14px">Walk-in, on the shelf</span></td><td><label class="check"><input type="checkbox"> No cracks on the rails</label></td><td class="due">Sat, Jan 23</td><td><button class="x" aria-label="Remove LD-006"><svg aria-hidden="true"><use href="#i-x"/></svg></button></td></tr>
+              </tbody>
+            </table>
+            <div class="scan-foot"><p>Saved on this tablet first, so a dropped connection loses nothing.</p><button class="btn">Check out 2 tools</button></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="rp">
+          <header><h2 id="rp">Sent to repair today</h2><span class="count">2</span><a class="more" href="#">Repair queue</a></header>
+          <ul class="queue">
+            <li><div class="avatar muted" style="background:var(--tag)"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-wrench"/></svg></div><p>SD-004 random orbit sander<small>"Pad is worn smooth" &middot; off the shelf</small></p><span class="status few st">Waiting</span></li>
+            <li><div class="avatar muted" style="background:var(--tag)"><svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-wrench"/></svg></div><p>LP-002 loppers<small>"Blade sticks" &middot; 1 reservation moved</small></p><span class="status few st">Waiting</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="side">
+        <section class="card" aria-labelledby="pu">
+          <header><h2 id="pu">Pick-ups, 9:30 to 10:00</h2><span class="count">6</span></header>
+          <ul class="queue">
+            <li><div class="avatar">JR</div><p>June Rivet<small>DR-014 drill</small></p><span class="status few st">At the desk</span></li>
+            <li><div class="avatar">AL</div><p>Ada Lumber<small>PW-002 pressure washer</small></p><span class="status in st">Ready</span></li>
+            <li><div class="avatar">MP</div><p>Milo Plumb<small>SD-009 sander, LV-011 level</small></p><span class="status in st">Ready</span></li>
+            <li><div class="avatar">WS</div><p>Wren Sawyer<small>HT-003 hedge trimmer</small></p><span class="status late st">Not back yet</span></li>
+            <li><div class="avatar muted">TD</div><p>Tess Dowel<small>CS-004 circular saw</small></p><span class="status out st">Picked up</span></li>
+            <li><div class="avatar muted">OB</div><p>Otto Bevel<small>SK-005 socket set</small></p><span class="status out st">Picked up</span></li>
+          </ul>
+        </section>
+        <section class="card" aria-labelledby="lt">
+          <header><h2 id="lt">Late</h2><span class="count">5</span><a class="more" href="#">See all</a></header>
+          <ul class="queue">
+            <li><div class="avatar muted">HC</div><p>Hal Chisel<small>WB-001 wheelbarrow &middot; reminded twice</small></p><span class="status late st">9 days</span></li>
+            <li><div class="avatar muted">IG</div><p>Ivy Grout<small>TS-002 wet tile saw &middot; renew asked</small></p><span class="status late st">3 days</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="chrome.js"></script>
+</body>
+</html>

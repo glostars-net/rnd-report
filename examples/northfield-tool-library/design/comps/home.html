@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northfield Tool Library: borrow a tool</title>
+<link rel="stylesheet" href="comps.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<div data-chrome="site-head"></div>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--on-pine-muted)">1,100 tools &middot; 640 neighbors<span class="hide-phone"> &middot; one garage</span></p>
+        <h1>Borrow the tool.<br><em>Skip the store.</em></h1>
+        <p class="lede">Ladders, tile saws, pressure washers and the drill you need twice a year. Members borrow for a week, from $15 a year.</p>
+        <form class="search" role="search" onsubmit="return false">
+          <label><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Search the catalogue</span>
+            <input type="search" placeholder="What are you working on?"></label>
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <div class="chips"><span>Popular:</span><a href="catalogue.html">Pressure washer</a><a href="catalogue.html">Ladder</a><a href="catalogue.html">Tile saw</a><a href="catalogue.html">Stud finder</a><a href="catalogue.html">Carpet cleaner</a></div>
+      </div>
+
+      <aside class="board" aria-labelledby="sat">
+        <h2 id="sat">This Saturday</h2>
+        <p class="when">January 16 &middot; pick-up windows at the garage</p>
+        <ul class="slots">
+          <li><b>9:00 to 9:30 am</b><span class="status out">Full</span></li>
+          <li><b>9:30 to 10:00 am</b><span class="status few">2 left</span></li>
+          <li><b>10:00 to 10:30 am</b><span class="status in">5 left</span></li>
+          <li><b>10:30 to 11:00 am</b><span class="status in">6 left</span></li>
+          <li><b>11:00 am to 1:00 pm</b><span class="status in">Walk-ins</span></li>
+        </ul>
+        <div class="foot"><span>Reserve a tool to book a window.</span><a class="btn" href="catalogue.html" style="min-height:44px">Find a tool</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>On the shelf now</h2><a href="catalogue.html">See all 1,100 tools</a></div>
+      <div class="tools">
+        <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">DR-014</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-drill"/></svg></div>
+          <div class="body"><h3>Cordless drill and driver, 18V</h3><p class="meta">2 batteries, charger, bit set</p><span class="status in">2 of 3 on the shelf</span></div></a>
+        <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">PW-002</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-washer"/></svg></div>
+          <div class="body"><h3>Pressure washer, 2,000 psi</h3><p class="meta">Electric, 25 ft hose, 4 nozzles</p><span class="status few">Back Saturday</span></div></a>
+        <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">LD-006</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-ladder"/></svg></div>
+          <div class="body"><h3>Step ladder, 6 ft</h3><p class="meta">Fiberglass, 300 lb rating</p><span class="status in">On the shelf</span></div></a>
+        <a class="tool-card" href="tool.html"><div class="pic"><span class="tag">TS-001</span><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#t-tile"/></svg></div>
+          <div class="body"><h3>Manual tile cutter, 24 in</h3><p class="meta">Ask for a two-minute demo</p><span class="status in">On the shelf</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head"><h2>How borrowing works</h2><a href="#rules">Read the borrowing agreement</a></div>
+      <div class="steps">
+        <div class="step"><h3>Join online</h3><p>Pick the rate that fits and sign the borrowing agreement. No proof of income, ever.</p></div>
+        <div class="step"><h3>Reserve and pick a window</h3><p>Book up to three tools for Thursday, Saturday or Sunday. We set them aside for you.</p></div>
+        <div class="step"><h3>Pick up, use, bring back</h3><p>Borrow for a week. We text or email the day before it is due, and renewals take one tap.</p></div>
+      </div>
+      <div class="dues" id="join">
+        <div><p class="eyebrow">Annual membership</p><h3 style="font-size:22px">Pay what fits.<br>Everyone borrows the same.</h3></div>
+        <div><p class="eyebrow">Reduced</p><p class="price">$15 <small>a year</small></p><p>For anyone for whom $40 is a stretch. Your choice, no questions.</p></div>
+        <div><p class="eyebrow">Standard</p><p class="price">$40 <small>a year</small></p><p>Covers the cost of keeping one member's tools sharp and safe.</p></div>
+        <div><p class="eyebrow">Supporter</p><p class="price">$75 <small>a year</small></p><p>Helps pay for a neighbor's membership and new blades.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-chrome="site-foot"></div>
+<script src="chrome.js"></script>
+</body>
+</html>
