@@ -69,7 +69,7 @@ targets and 16 px or larger inputs on phones, empty and error states designed fo
 | File | Viewport | Shows |
 |---|---|---|
 | `home.html` | desktop, phone | Search, this Saturday's pick-up windows, popular tools, how borrowing works |
-| `catalogue.html` | desktop | Filters, live availability, 12 results of 214 |
+| `catalogue.html` | desktop | Filters, live availability, 12 of 132 results |
 | `tool.html` | phone | A tool, what comes with it, the availability calendar, pick-up windows |
 | `confirmed.html` | phone | The reservation, its code, what to bring, return date |
 | `desk.html` | desktop | Volunteer desk working offline, a check-out in progress, due, late and repair lists |

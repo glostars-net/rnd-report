@@ -66,7 +66,7 @@ const brand = (cls = "") =>
   `<a class='brand ${cls}' href='home.html'><svg aria-hidden='true'><use href='#logo'/></svg><b>Northfield<small>Tool Library</small></b></a>`;
 
 const header = (current) => {
-  const nav = [["catalogue.html", "Catalogue"], ["#how", "How borrowing works"], ["#join", "Membership"], ["#visit", "Visit"]];
+  const nav = [["catalogue.html", "Catalog"], ["#how", "How borrowing works"], ["#join", "Membership"], ["#visit", "Visit"]];
   return `<header class='site-head'><div class='wrap'>${brand()}
   <nav class='site-nav' aria-label='Main'>${nav.map(([h, t]) => `<a href='${h}'${t === current ? " aria-current='page'" : ""}>${t}</a>`).join("")}</nav>
   <div class='head-actions'><a class='signin' href='#signin'>Sign in</a><a class='btn tagged' href='#join'>Join</a>
@@ -76,7 +76,7 @@ const header = (current) => {
 const footer = `<footer class='site-foot'><div class='wrap'>
   <div>${brand()}<p style='margin-top:14px;max-width:30ch'>A volunteer-run lending library for tools, in the garage behind the community center.</p></div>
   <div><h3>Open</h3><ul><li>Thursday 5 to 8 pm</li><li>Saturday 9 am to 1 pm</li><li>Sunday noon to 3 pm</li></ul></div>
-  <div><h3>Borrowing</h3><ul><li><a href='catalogue.html'>Catalogue</a></li><li><a href='#how'>How it works</a></li><li><a href='#rules'>Borrowing agreement</a></li><li><a href='#repair'>Report a problem</a></li></ul></div>
+  <div><h3>Borrowing</h3><ul><li><a href='catalogue.html'>Catalog</a></li><li><a href='#how'>How it works</a></li><li><a href='#rules'>Borrowing agreement</a></li><li><a href='#repair'>Report a problem</a></li></ul></div>
   <div><h3>Get involved</h3><ul><li><a href='#join'>Become a member</a></li><li><a href='#volunteer'>Volunteer at the desk</a></li><li><a href='#donate'>Donate a tool</a></li></ul></div>
   <p class='fine'>Design study for a proposal. Sample content: names, tools and dates are invented.</p>
 </div></footer>`;

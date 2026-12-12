@@ -43,7 +43,7 @@ about 40 tools are waiting for repair at any time.
 
 ## Scope
 
-**In scope:** public pages (about, how borrowing works, opening hours); the online catalogue with live
+**In scope:** public pages (about, how borrowing works, opening hours); the online catalog with live
 availability; reservations with pick-up windows; membership sign-up and annual dues; member accounts
 (loans, reservations, renewals); the volunteer desk (check-out, check-in, late items, repair queue);
 coordinator settings and reports; email and optional text-message reminders; migration of the

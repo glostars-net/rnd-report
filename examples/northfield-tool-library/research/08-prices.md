@@ -30,7 +30,7 @@ shown as $1.25 a month. These rows are recomputed by script before every build; 
 
 | Item | What the page states (illustrative) | Example | Status |
 |---|---|---|---|
-| Payments provider, card payments | "2.9% + 30¢ per successful card charge" | A $40 standard membership costs $1.46 in fees; a $15 reduced membership $0.74 | Illustrative |
+| Payments provider, card payments | "2.9% + 30¢ per successful card charge" | A $40 standard membership costs $1.46 in fees; $15 reduced, $0.74; $75 supporter, $2.48 | Illustrative |
 
 ## One-off costs the library pays directly (not in the totals)
 
